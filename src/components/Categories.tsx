@@ -15,11 +15,8 @@ export default function Categories({ categories }: CategoriesProps) {
           {categories.map((category) => (
             <div key={category.id} className="category-card group">
               <div className="category-icon">
-                <img
-                  src={category.icon}
-                  alt={category.name}
-                  className="w-8 h-8 object-contain filter brightness-0 invert"
-                />
+                {/* Fallback icon if image doesn't load */}
+                <div className="text-white font-bold text-lg">{category.name.charAt(0)}</div>
               </div>
               <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
                 {category.name}
